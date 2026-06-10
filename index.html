@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EG Community</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* خلفية فضاء */
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 20%, rgba(255,122,24,.25), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(255,122,24,.15), transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(255,122,24,.20), transparent 30%),
+    linear-gradient(to bottom,#050505,#111);
+    z-index:-3;
+}
+
+/* النجوم */
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+}
+
+.stars span{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+/* هيدر */
+header{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+/* لوجو السيرفر */
+.server-logo{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.server-logo img{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:5px solid #ff7a18;
+    box-shadow:
+    0 0 20px #ff7a18,
+    0 0 40px #ff7a18,
+    0 0 80px #ff7a18;
+    animation: float 4s ease-in-out infinite;
+}
+
+.server-logo::before{
+    content:'';
+    position:absolute;
+    inset:-15px;
+    border-radius:50%;
+    border:3px solid rgba(255,122,24,.5);
+    animation: spin 10s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* الاسم */
+.title{
+    font-size:90px;
+    font-weight:900;
+    letter-spacing:6px;
+    color:white;
+    text-shadow:
+    0 0 10px #ff7a18,
+    0 0 20px #ff7a18,
+    0 0 40px #ff7a18,
+    0 0 80px #ff7a18;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.04);
+    }
+}
+
+.subtitle{
+    margin-top:15px;
+    font-size:22px;
+    color:#ddd;
+}
+
+/* الأزرار */
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.btn{
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(45deg,#ff7a18,#ffb347);
+    padding:16px 35px;
+    border-radius:15px;
+    font-weight:900;
+    transition:.3s;
+    box-shadow:0 0 20px rgba(255,122,24,.7);
+    position:relative;
+    overflow:hidden;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 0 40px #ff7a18;
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.5),
+    transparent
+    );
+    transition:.6s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+/* المميزات */
+.features{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:80px 20px;
+}
+
+.card{
+    width:280px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,122,24,.4);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(255,122,24,.8);
+}
+
+.card h3{
+    color:#ff7a18;
+    margin-bottom:10px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:40px 20px;
+    border-top:1px solid rgba(255,122,24,.2);
+}
+
+.powered{
+    color:#ff7a18;
+    font-size:22px;
+    font-weight:900;
+    text-shadow:0 0 20px #ff7a18;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars">
+    <span style="top:10%;left:20%"></span>
+    <span style="top:30%;left:70%"></span>
+    <span style="top:60%;left:15%"></span>
+    <span style="top:80%;left:80%"></span>
+    <span style="top:40%;left:50%"></span>
+    <span style="top:20%;left:90%"></span>
+    <span style="top:70%;left:40%"></span>
+    <span style="top:15%;left:60%"></span>
+</div>
+
+<header>
+
+    <div class="server-logo">
+        <img src="https://cdn.discordapp.com/icons/1430184794884542546/a63fe9311825469368e3eda363b07105.png?size=2048">
+    </div>
+
+    <h1 class="title">EG COMMUNITY</h1>
+
+    <p class="subtitle">
+        🚀 أفضل مجتمع عربي للجيمينج والدردشة والفعاليات 🚀
+    </p>
+
+    <div class="buttons">
+        <a class="btn" href="https://discord.gg/eg1" target="_blank">
+            🔥 دخول السيرفر
+        </a>
+
+        <a class="btn" href="https://discord.com/channels/1430184794884542546/1436935496377958430" target="_blank">
+            🎫 الدعم الفني
+        </a>
+    </div>
+
+</header>
+
+<section class="features">
+
+    <div class="card">
+        <h3>🎮 جيمينج</h3>
+        <p>بطولات وفعاليات مستمرة لأقوى الألعاب.</p>
+    </div>
+
+    <div class="card">
+        <h3>💬 مجتمع نشيط</h3>
+        <p>دردشة يومية وأعضاء متفاعلين طوال الوقت.</p>
+    </div>
+
+    <div class="card">
+        <h3>🛠 دعم فني</h3>
+        <p>فريق دعم جاهز لمساعدتك وحل المشاكل بسرعة.</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 EG Community
+
+    <br><br>
+
+    <div class="powered">
+        Powered By Yoshiro
+    </div>
+</footer>
+
+</body>
+</html>
